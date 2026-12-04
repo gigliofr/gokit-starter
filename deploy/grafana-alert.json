@@ -1,0 +1,44 @@
+{
+  "_comment": "Regola Grafana 'App: errori MongoDB' (cartella infra-pi, gruppo Infrastruttura). Per una app nuova basta aggiungere il suo job alla regex: i log JSON di logx arrivano in Loki con job=<nome app Coolify>.",
+  "uid": "mongo-app-errors",
+  "title": "App: errori MongoDB",
+  "folderUID": "infra-pi",
+  "ruleGroup": "Infrastruttura",
+  "condition": "C",
+  "for": "2m",
+  "noDataState": "OK",
+  "execErrState": "Error",
+  "annotations": {
+    "summary": "Una app non riesce a parlare con Atlas: controlla lista IP, password o stato del cluster."
+  },
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "instant",
+      "relativeTimeRange": { "from": 600, "to": 0 },
+      "datasourceUid": "grafanacloud-logs",
+      "model": {
+        "refId": "A",
+        "queryType": "instant",
+        "expr": "sum(count_over_time({job=~\"(heroquest|mana|qr|visto|quota|dev-folio|content-hub|deck-drop).*\"} |~ \"(?i)(server selection|mongo.*(error|failed|timeout|refused)|not authorized|authentication failed|no such host)\" [5m]))"
+      }
+    },
+    {
+      "refId": "B",
+      "datasourceUid": "__expr__",
+      "relativeTimeRange": { "from": 0, "to": 0 },
+      "model": { "refId": "B", "type": "reduce", "expression": "A", "reducer": "last" }
+    },
+    {
+      "refId": "C",
+      "datasourceUid": "__expr__",
+      "relativeTimeRange": { "from": 0, "to": 0 },
+      "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "conditions": [{ "evaluator": { "type": "gt", "params": [0] } }]
+      }
+    }
+  ]
+}

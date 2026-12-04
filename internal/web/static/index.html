@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gokit-starter</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>gokit-starter</h1>
+    <p class="muted">Pagina di esempio: sostituiscila con il frontend dell'app.</p>
+
+    <section id="guest">
+      <form id="login">
+        <input name="email" type="email" placeholder="Email" autocomplete="email" required>
+        <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <div class="row">
+          <button type="submit">Accedi</button>
+          <button type="button" id="register" class="secondary">Crea account</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="account" hidden>
+      <p>Hai effettuato l'accesso come <strong id="who"></strong>.</p>
+      <div class="row">
+        <a class="button secondary" href="/api/v1/me/export">Scarica i miei dati</a>
+        <button type="button" id="logout" class="secondary">Esci</button>
+        <button type="button" id="delete" class="danger">Elimina account</button>
+      </div>
+    </section>
+
+    <p id="msg" role="status"></p>
+    <footer><a href="/privacy">Informativa privacy</a></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
