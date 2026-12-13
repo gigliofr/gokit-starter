@@ -3,18 +3,16 @@ module github.com/gigliofr/gokit-starter
 go 1.26.0
 
 require (
-	github.com/gigliofr/gokit v0.7.1
+	github.com/gigliofr/gokit v0.8.0
 	go.mongodb.org/mongo-driver v1.17.10
 )
 
 require (
-	github.com/boombuler/barcode v1.0.1-0.20190219062509-6c824513bacc // indirect
 	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	github.com/golang/snappy v0.0.4 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/montanaflynn/stats v0.7.1 // indirect
-	github.com/pquerna/otp v1.5.0 // indirect
 	github.com/xdg-go/pbkdf2 v1.0.0 // indirect
 	github.com/xdg-go/scram v1.1.2 // indirect
 	github.com/xdg-go/stringprep v1.0.4 // indirect
